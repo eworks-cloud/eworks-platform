@@ -397,3 +397,24 @@ models:
 frameworkDocsLocation: docs/framework
 projectDocsLocation: docs/architecture/project-decisions
 squadsLocation: squads
+
+# ============================================================
+# Integrations
+# ============================================================
+integrations:
+  claude_mem:
+    enabled: true
+    submodule: vendor/claude-mem
+    config_dir: vendor/claude-mem-config
+    mode: aiox
+    description: >
+      Persistent memory system — automatically captures agent decisions,
+      story progress, architectural choices, and QA findings across sessions.
+      Gives every AIOX agent cross-session memory continuity.
+    setup_command: bash vendor/claude-mem-config/install-claude-mem.sh
+    docs: docs/integrations/claude-mem.md
+    env_vars:
+      CLAUDE_MEM_MODE: aiox
+      CLAUDE_MEM_CONTEXT_OBSERVATIONS: "60"
+      CLAUDE_MEM_SEMANTIC_INJECT: "true"
+      CLAUDE_MEM_TIER_ROUTING_ENABLED: "true"
