@@ -1,0 +1,139 @@
+{
+  "id": "aiox",
+  "label": "AIOX-Core Agent Framework",
+  "description": "Observation mode for AIOX-Core story-driven development. Tracks agent handoffs, story progress, architectural decisions, and sprint events across Claude sessions.",
+  "observation_types": [
+    {
+      "id": "story_complete",
+      "label": "Story Completed",
+      "emoji": "📖",
+      "description": "An AIOX story was fully implemented, passed QA, and marked Done",
+      "concepts": ["what-changed", "acceptance-criteria-met"]
+    },
+    {
+      "id": "story_progress",
+      "label": "Story Progress",
+      "emoji": "🔄",
+      "description": "One or more story tasks/subtasks completed (checkboxes ticked)",
+      "concepts": ["what-changed", "how-it-works"]
+    },
+    {
+      "id": "story_blocked",
+      "label": "Story Blocked",
+      "emoji": "🚧",
+      "description": "A story was blocked by a dependency, missing info, or technical issue",
+      "concepts": ["problem-solution", "gotcha"]
+    },
+    {
+      "id": "sprint_decision",
+      "label": "Sprint Decision",
+      "emoji": "🗂️",
+      "description": "A planning or prioritization decision made by @sm, @po, or @pm",
+      "concepts": ["decision", "why-it-exists"]
+    },
+    {
+      "id": "architecture_decision",
+      "label": "Architecture Decision",
+      "emoji": "🏗️",
+      "description": "A technical or system design decision made by @architect",
+      "concepts": ["decision", "why-it-exists", "trade-off"]
+    },
+    {
+      "id": "tech_stack_choice",
+      "label": "Tech Stack Choice",
+      "emoji": "⚙️",
+      "description": "A technology, library, or framework selected by @architect with rationale",
+      "concepts": ["decision", "trade-off", "why-it-exists"]
+    },
+    {
+      "id": "qa_finding",
+      "label": "QA Finding",
+      "emoji": "🧪",
+      "description": "A quality issue, test gap, or defect identified by @qa during review",
+      "concepts": ["problem-solution", "gotcha", "pattern"]
+    },
+    {
+      "id": "qa_pass",
+      "label": "QA Passed",
+      "emoji": "✅",
+      "description": "A story or feature passed QA review with acceptance criteria confirmed",
+      "concepts": ["acceptance-criteria-met", "what-changed"]
+    },
+    {
+      "id": "deployment",
+      "label": "Deployment Event",
+      "emoji": "🚀",
+      "description": "A deployment, release, or environment promotion executed by @devops",
+      "concepts": ["what-changed", "how-it-works"]
+    },
+    {
+      "id": "agent_handoff",
+      "label": "Agent Handoff",
+      "emoji": "🤝",
+      "description": "Work transferred from one AIOX agent to another (e.g. @dev → @qa → @devops)",
+      "concepts": ["how-it-works", "what-changed"]
+    },
+    {
+      "id": "constitution_violation",
+      "label": "Constitution Gate Triggered",
+      "emoji": "⚖️",
+      "description": "An AIOX constitutional gate was triggered (BLOCK or WARN) during development",
+      "concepts": ["gotcha", "pattern", "why-it-exists"]
+    },
+    {
+      "id": "prd_update",
+      "label": "PRD / Requirement Update",
+      "emoji": "📋",
+      "description": "A product requirement was added, changed, or removed by @pm or @po",
+      "concepts": ["what-changed", "why-it-exists"]
+    },
+    {
+      "id": "data_model_change",
+      "label": "Data Model Change",
+      "emoji": "🗄️",
+      "description": "A database schema, migration, or data model change made by @data-engineer",
+      "concepts": ["what-changed", "how-it-works", "trade-off"]
+    },
+    {
+      "id": "security_gate",
+      "label": "Security Gate",
+      "emoji": "🔐",
+      "description": "A security review, vulnerability finding, or compliance check result",
+      "concepts": ["problem-solution", "gotcha", "pattern"]
+    },
+    {
+      "id": "api_contract",
+      "label": "API Contract Defined",
+      "emoji": "🔌",
+      "description": "An API endpoint, contract, or interface defined or changed by @architect or @dev",
+      "concepts": ["how-it-works", "decision", "pattern"]
+    }
+  ],
+  "concept_tags": [
+    "acceptance-criteria-met",
+    "agent-handoff",
+    "architectural-constraint",
+    "decision",
+    "gotcha",
+    "how-it-works",
+    "pattern",
+    "problem-solution",
+    "trade-off",
+    "what-changed",
+    "why-it-exists"
+  ],
+  "context_injection": {
+    "session_start_template": "## AIOX Memory Context\n\nActive agent session loading prior story progress and decisions.\n\n**Recent stories completed:** {story_complete_count}\n**Last active story:** {last_story}\n**Architecture decisions in memory:** {architecture_decision_count}\n**Open QA findings:** {qa_finding_count}\n",
+    "include_types": [
+      "story_progress",
+      "story_blocked",
+      "architecture_decision",
+      "tech_stack_choice",
+      "qa_finding",
+      "constitution_violation",
+      "prd_update",
+      "api_contract"
+    ],
+    "max_observations": 60
+  }
+}
